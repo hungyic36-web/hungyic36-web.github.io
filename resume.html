@@ -24,6 +24,9 @@
   .tagline{color:var(--accent);font-weight:500;font-size:13.5px;margin-top:2px}
   .contact{color:var(--sub);font-size:12px;margin-top:4px}
   .rule{border:none;border-top:1.6px solid var(--accent);margin:10px 0 2px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .idphoto{width:92px;height:auto;border:1px solid var(--line)}
+  @media print{.idphoto{width:26mm}}
 
   h2{
     font-size:13.5px;font-weight:700;color:var(--accent);
@@ -61,9 +64,14 @@
 <body>
 
 <div class="page">
-  <h1>詹閎逸<span class="en">Hung-Yi Chan</span></h1>
-  <p class="tagline">清大電子所碩士生｜SiC 功率元件・Compact Model 與電性分析</p>
-  <p class="contact">Email：hungyic36@gmail.com　｜　電話：09XX-XXX-XXX</p>
+  <div class="head">
+    <div>
+      <h1>詹閎逸<span class="en">Hung-Yi Chan</span></h1>
+      <p class="tagline">清大電子所碩士生｜SiC 功率元件・Compact Model 與電性分析</p>
+      <p class="contact">Email：hungyic36@gmail.com　｜　電話：09XX-XXX-XXX</p>
+    </div>
+    <img class="idphoto" src="photo.jpg" alt="證件照">
+  </div>
   <hr class="rule">
 
   <h2>學歷</h2>
