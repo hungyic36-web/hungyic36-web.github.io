@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>詹閎逸 Hung-Yi Chan｜SiC 功率元件・Compact Model 與電性分析</title>
+<meta name="description" content="清大電子所碩士生，研究 SiC 功率元件之 compact model 建立與電性分析。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f1;          /* 紙感底 */
+    --card:#ffffff;
+    --line:#ddd8cd;        /* 卡片細框 */
+    --ink:#25241f;         /* 主文字 */
+    --sub:#7b766c;         /* 次要文字 */
+    --faint:#a8a399;       /* 淡註記 */
+    --accent:#35604f;      /* SiC 墨綠 */
+    --accent-soft:#e7ede9;
+    --serif:"Noto Serif TC",serif;
+    --sans:"Noto Sans TC",sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:15.5px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ── Hero ── */
+  header{padding:64px 0 0}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--sub);display:block;margin-bottom:10px;
+  }
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.25}
+  h1 .en{font-family:var(--mono);font-weight:400;font-size:.42em;color:var(--sub);margin-left:.5em;letter-spacing:.06em}
+  .tagline{margin-top:10px;font-size:16.5px;color:var(--accent);font-weight:500}
+  .hero-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:9px 20px;font-size:14px;text-decoration:none;
+    border:1px solid var(--ink);color:var(--ink);background:transparent;
+    transition:background .15s,color .15s;
+  }
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* 簽名元素：ID–VD 曲線分隔線（最高的一條帶 turnover） */
+  .ivcurve{display:block;width:100%;height:auto;margin-top:34px}
+
+  /* ── Tabs ── */
+  nav[role="tablist"]{
+    display:flex;flex-wrap:wrap;gap:2px;
+    border-bottom:1px solid var(--line);margin-top:-1px;
+  }
+  .tab{
+    font-family:var(--sans);font-size:14px;letter-spacing:.04em;
+    padding:11px 18px;border:none;background:transparent;color:var(--sub);
+    cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  }
+  .tab[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+  .tab:hover{color:var(--ink)}
+  .tab .en{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--faint);font-weight:400}
+
+  main{padding:36px 0 24px}
+  section[role="tabpanel"]{display:none}
+  section[role="tabpanel"].active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){section[role="tabpanel"].active{animation:none}}
+
+  /* ── 通用元件 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    padding:26px 28px;margin-bottom:18px;
+  }
+  .card h3{font-family:var(--serif);font-size:19px;line-height:1.45}
+  .card .meta{font-size:13px;color:var(--sub);margin:2px 0 12px}
+  .card p{margin-bottom:10px}
+  .card p:last-child{margin-bottom:0}
+  .label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);display:block;margin-bottom:6px;
+  }
+  .note{font-size:13.5px;color:var(--sub)}
+  .figure-slot{
+    border:1px dashed var(--line);padding:30px 10px;text-align:center;
+    color:var(--faint);font-size:13px;margin-top:14px;
+  }
+  ul.plain{list-style:none}
+  ul.plain li{padding-left:18px;position:relative;margin-bottom:8px}
+  ul.plain li::before{content:"·";position:absolute;left:4px;color:var(--accent);font-weight:700}
+
+  /* Timeline */
+  .timeline{list-style:none;border-left:1px solid var(--line);margin:6px 0 0 6px}
+  .timeline li{position:relative;padding:0 0 20px 22px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline li::before{
+    content:"";position:absolute;left:-4.5px;top:9px;width:8px;height:8px;
+    border-radius:50%;background:var(--accent);
+  }
+  .timeline .t{font-family:var(--mono);font-size:12px;color:var(--sub);letter-spacing:.05em}
+  .timeline b{font-weight:700}
+  .timeline .d{font-size:13.5px;color:var(--sub)}
+
+  /* Skills */
+  .skill-row{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin-bottom:10px}
+  .skill-row .k{font-weight:700;font-size:14px;color:var(--accent)}
+  @media (max-width:560px){.skill-row{grid-template-columns:1fr;gap:2px}}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:30px;padding:26px 0 46px;
+    font-size:13px;color:var(--sub);
+  }
+  footer a{color:var(--sub)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="eyebrow">Personal Site · NTHU EE</span>
+  <h1>詹閎逸<span class="en">Hung-Yi Chan</span></h1>
+  <p class="tagline">清大電子所碩士生｜SiC 功率元件・Compact Model 與電性分析</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="resume.html">查看履歷（可存成 PDF）</a>
+    <a class="btn" href="mailto:hungyic36@gmail.com">Email 聯絡</a>
+  </div>
+
+  <!-- 簽名元素：ID–VD 量測曲線意象，最上方曲線於高偏壓端微降（turnover） -->
+  <svg class="ivcurve" viewBox="0 0 860 96" role="img" aria-label="ID–VD 特性曲線示意">
+    <line x1="0" y1="90" x2="860" y2="90" stroke="#ddd8cd" stroke-width="1"/>
+    <path d="M0,90 C120,89 200,86 860,84" fill="none" stroke="#c9c4b9" stroke-width="1.4"/>
+    <path d="M0,90 C100,76 180,68 860,62" fill="none" stroke="#b4afa4" stroke-width="1.4"/>
+    <path d="M0,90 C 90,58 170,46 860,40" fill="none" stroke="#8f8a7f" stroke-width="1.4"/>
+    <path d="M0,90 C 80,42 160,28 430,22 C600,18.5 750,21 860,26" fill="none" stroke="#35604f" stroke-width="2"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <nav role="tablist" aria-label="網站分頁">
+    <button class="tab" role="tab" aria-selected="true"  aria-controls="p-about"    id="t-about">關於<span class="en">About</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-research" id="t-research">研究<span class="en">Research</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-projects" id="t-projects">專題<span class="en">Projects</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-skills"   id="t-skills">技能<span class="en">Skills</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-contact"  id="t-contact">聯絡<span class="en">Contact</span></button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ── 關於 ── -->
+  <section id="p-about" role="tabpanel" aria-labelledby="t-about" class="active">
+    <div class="card">
+      <span class="label">Profile</span>
+      <p>台大生物機電系畢業（GPA 4.06 / 4.3，系排 4 / 66）。大學期間自機電跨入半導體領域，修畢固態電子學、半導體工程、半導體元件物理、奈米電子導論（均 A+），推甄正取清大、交大電子所。現於清大電子所 WBG Lab 研究 SiC 功率元件之 compact model 建立與電性分析。</p>
+    </div>
+    <div class="card">
+      <span class="label">Timeline</span>
+      <ul class="timeline">
+        <li>
+          <span class="t">2025.09 –</span><br>
+          <b>國立清華大學 電子工程研究所 碩士班</b><br>
+          <span class="d">WBG Lab（指導教授：黃智方教授）｜清大、交大電子所推甄正取</span>
+        </li>
+        <li>
+          <span class="t">2021.09 – 2025.06</span><br>
+          <b>國立臺灣大學 生物機電工程學系 學士</b><br>
+          <span class="d">書卷獎 ×2・專題競賽最佳海報設計獎・系學會學術部部長</span>
+        </li>
+        <li>
+          <span class="t">– 2021.06</span><br>
+          <b>國立新竹高級中學</b>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── 研究 ── -->
+  <section id="p-research" role="tabpanel" aria-labelledby="t-research">
+    <div class="card">
+      <span class="label">2025 – · Master's Research</span>
+      <h3>SiC 功率元件 Compact Model 建立</h3>
+      <p class="meta">NTHU WBG Lab｜指導教授：黃智方教授｜進行中</p>
+      <p>研究 1200V SiC 功率元件（VDMOS）的順向導通 compact model：以電性量測為基礎，萃取各區串聯電阻與 JFET 參數，分析公開 SPICE 模型的不足，目標建立參數具物理意義的修正模型。</p>
+      <p class="note">量測資料由實驗室提供，本人負責參數萃取、模型擬合與機制分析。</p>
+    </div>
+    <div class="card">
+      <span class="label">2024 · Undergraduate Project</span>
+      <h3>HEMT Back Barrier 電性分析</h3>
+      <p class="meta">國立臺灣大學｜指導教授：吳肇欣教授</p>
+      <p>Back barrier（BB）增加 2DEG 侷限性已是共識，但「加入 BB 後各項 DC 電性如何改變、機制為何」缺乏逐項因果整理。本研究比較有／無 AlGaN back barrier 元件之 DC 量測（R<sub>on</sub>、V<sub>th</sub>、漏電、SS、g<sub>m</sub>、current collapse），輔以 TCAD Silvaco 進行初步能帶模擬，建立各電性表現與元件內部變化之因果對應，含侷限性增強與熱導劣化之 trade-off。</p>
+      <div class="figure-slot">圖位：TCAD 能帶模擬圖（band_diagram.png）</div>
+      <div class="figure-slot">圖位：DC 量測結果圖（dc_measurement.png）</div>
+    </div>
+    <p class="note">其他：Flash Sintering 前期電流與導電機制分析（大三專題，文獻研究）</p>
+  </section>
+
+  <!-- ── 專題 ── -->
+  <section id="p-projects" role="tabpanel" aria-labelledby="t-projects">
+    <div class="card">
+      <span class="label">Mechanical Design</span>
+      <h3>三鐵機器人</h3>
+      <p>五人團隊，設計可爬坡、過橋、渡水的三關卡機器人。負責越障機構之理論計算（載重、配重、變形方式）與最終報告彙整。</p>
+    </div>
+    <div class="card">
+      <span class="label">Tool Adaptation</span>
+      <h3>符文石影像辨識</h3>
+      <p>以細胞分割軟體 Cellpose（GUI）為基礎，轉用於遊戲《神魔之塔》符文石辨識。負責參數調校與後續顏色分類之判斷流程——把其他領域的現成工具，遷移到自己的問題上。</p>
+    </div>
+  </section>
+
+  <!-- ── 技能 ── -->
+  <section id="p-skills" role="tabpanel" aria-labelledby="t-skills">
+    <div class="card">
+      <span class="label">Skills</span>
+      <div class="skill-row"><span class="k">元件模擬</span><span>TCAD Silvaco、Sentaurus（略有接觸）、HSPICE、LTspice</span></div>
+      <div class="skill-row"><span class="k">佈局工具</span><span>Laker（課程使用）</span></div>
+      <div class="skill-row"><span class="k">量測與數據分析</span><span>DC 量測分析、參數萃取與擬合、Origin、Excel</span></div>
+      <div class="skill-row"><span class="k">工具</span><span>MATLAB、SolidWorks、Arduino</span></div>
+      <div class="skill-row"><span class="k">語言</span><span>中文（母語）、英文（流利）</span></div>
+    </div>
+    <div class="card">
+      <span class="label">Coursework · All A+</span>
+      <p>固態電子學・半導體工程・半導體元件物理・奈米電子導論</p>
+    </div>
+  </section>
+
+  <!-- ── 聯絡 ── -->
+  <section id="p-contact" role="tabpanel" aria-labelledby="t-contact">
+    <div class="card">
+      <span class="label">Contact</span>
+      <p>Email：<a href="mailto:hungyic36@gmail.com">hungyic36@gmail.com</a></p>
+      <p>履歷：<a href="resume.html">線上版（可列印存成 PDF）</a></p>
+    </div>
+    <div class="card">
+      <span class="label">Teaching</span>
+      <p>四年高中物理教學經驗，自編學測／分科講義與原創素養題。</p>
+      <p><a href="https://hungyic36-web.github.io/Acg-physics-site/" target="_blank" rel="noopener">→ 物理教學網站</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 詹閎逸 Hung-Yi Chan・<a href="mailto:hungyic36@gmail.com">hungyic36@gmail.com</a></div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('section[role="tabpanel"]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

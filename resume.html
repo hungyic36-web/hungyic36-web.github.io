@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>履歷｜詹閎逸 Hung-Yi Chan</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#25241f; --sub:#7b766c; --line:#ddd8cd; --accent:#35604f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC",sans-serif;color:var(--ink);
+    font-size:13px;line-height:1.62;background:#efeee9;
+  }
+  .page{
+    max-width:210mm;margin:24px auto;background:#fff;
+    padding:14mm 15mm;box-shadow:0 2px 14px rgba(0,0,0,.08);
+  }
+  h1{font-size:24px;font-weight:700}
+  h1 .en{font-size:13px;font-weight:400;color:var(--sub);margin-left:8px}
+  .tagline{color:var(--accent);font-weight:500;font-size:13.5px;margin-top:2px}
+  .contact{color:var(--sub);font-size:12px;margin-top:4px}
+  .rule{border:none;border-top:1.6px solid var(--accent);margin:10px 0 2px}
+
+  h2{
+    font-size:13.5px;font-weight:700;color:var(--accent);
+    margin:13px 0 2px;padding-bottom:2px;border-bottom:.6px solid var(--line);
+  }
+  .item{margin-top:6px}
+  .item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .item-head b{font-size:13px}
+  .date{font-size:11.5px;color:var(--sub);white-space:nowrap}
+  .meta{font-size:11.5px;color:var(--sub)}
+  ul{list-style:none;margin-top:3px}
+  li{padding-left:14px;position:relative;margin-bottom:2.5px}
+  li::before{content:"·";position:absolute;left:3px;color:var(--accent);font-weight:700}
+  sub{font-size:.72em}
+  .other{color:var(--sub);font-size:12px;margin-top:5px}
+
+  .print-hint{
+    max-width:210mm;margin:0 auto 40px;text-align:center;
+    font-size:12.5px;color:var(--sub);
+  }
+  .print-hint button{
+    font:inherit;padding:6px 18px;margin-left:8px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+  }
+
+  @media print{
+    body{background:#fff}
+    .page{margin:0;max-width:none;box-shadow:none;padding:0}
+    .print-hint{display:none}
+    @page{size:A4;margin:13mm 15mm}
+    h2,.item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>詹閎逸<span class="en">Hung-Yi Chan</span></h1>
+  <p class="tagline">清大電子所碩士生｜SiC 功率元件・Compact Model 與電性分析</p>
+  <p class="contact">Email：hungyic36@gmail.com　｜　電話：09XX-XXX-XXX</p>
+  <hr class="rule">
+
+  <h2>學歷</h2>
+  <div class="item">
+    <div class="item-head"><b>國立清華大學　電子工程研究所 碩士班</b><span class="date">2025.09 –</span></div>
+    <p class="meta">WBG Lab（指導教授：黃智方教授）｜清大、交大電子所推甄正取</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><b>國立臺灣大學　生物機電工程學系 學士</b><span class="date">2021.09 – 2025.06</span></div>
+    <p class="meta">GPA 4.06 / 4.3・系排 4 / 66｜書卷獎 ×2</p>
+  </div>
+
+  <h2>研究經歷</h2>
+  <div class="item">
+    <div class="item-head"><b>SiC 功率元件 Compact Model 建立（碩士研究，進行中）</b></div>
+    <p class="meta">NTHU WBG Lab｜指導教授：黃智方教授</p>
+    <ul>
+      <li><b>問題</b>：1200V SiC VDMOS 於中段 V<sub>GS</sub>＋高 V<sub>DS</sub> 區間，量測到輸出導納 g<sub>ds</sub> 隨 V<sub>GS</sub> 先升後降之 turnover；傳統 channel length modulation 無法解釋，公開廠商 SPICE 模型亦無法描述此 regime</li>
+      <li><b>方法</b>：定電流法萃取 V<sub>th</sub> → total resistance method 萃取 R<sub>a</sub>+R<sub>ch</sub> 與串聯電阻 → JFET 參數擬合；由 dI<sub>D</sub>/dV<sub>D</sub> 對 V<sub>GS</sub> 之冪次變化判別 channel／JFET／drift 主導區間</li>
+      <li><b>現況</b>：I<sub>D</sub>–V<sub>D</sub> 全域擬合平均誤差約 7.7%；提出 turnover 機制假說（accumulation 區 R<sub>a</sub>(V<sub>GS</sub>) 與 JFET 入口 pinch 之耦合）；完成 onsemi、Infineon、Wolfspeed、Rohm、Qorvo 廠商模型調查，確認公開 compact model 於緊 neck regime 之空缺</li>
+      <li><b>定位</b>：建立顯式納入 R<sub>a</sub>(V<sub>GS</sub>)＋JFET pinch、參數具物理意義之 modified Level-1 模型</li>
+      <li><b>分工</b>：量測資料由實驗室提供；本人負責資料前處理與內插、V<sub>th</sub> 與串聯電阻萃取、JFET 參數擬合與誤差分析、turnover 機制推論、廠商模型調查</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><b>HEMT Back Barrier 電性分析（大學專題）</b></div>
+    <p class="meta">國立臺灣大學｜指導教授：吳肇欣教授</p>
+    <ul>
+      <li><b>問題</b>：Back barrier（BB）增加 2DEG 侷限性已是共識，但「加入 BB 後各項 DC 電性如何改變、機制為何」缺乏逐項因果整理</li>
+      <li><b>方法</b>：比較有／無 AlGaN back barrier 元件之 DC 量測（R<sub>on</sub>、V<sub>th</sub>、漏電、SS、g<sub>m</sub>、current collapse），輔以 TCAD Silvaco 進行初步能帶模擬</li>
+      <li><b>結果</b>：由 DC 量測建立各電性表現與元件內部變化之因果對應，含侷限性增強與熱導劣化之 trade-off</li>
+    </ul>
+  </div>
+  <p class="other">其他：Flash Sintering 前期電流與導電機制分析（大三專題，文獻研究）</p>
+
+  <h2>精選專題</h2>
+  <ul>
+    <li><b>三鐵機器人</b>（機械設計）：五人團隊。負責越障機構之理論計算（載重、配重、變形方式）與最終報告彙整</li>
+    <li><b>符文石影像辨識</b>：以細胞分割軟體 Cellpose（GUI）為基礎轉用於遊戲符文石辨識，負責參數調校與後續顏色分類之判斷流程</li>
+  </ul>
+
+  <h2>技能</h2>
+  <ul>
+    <li><b>元件模擬</b>：TCAD Silvaco、Sentaurus（略有接觸）、HSPICE、LTspice</li>
+    <li><b>佈局工具</b>：Laker（課程使用）</li>
+    <li><b>量測與數據分析</b>：DC 量測分析、參數萃取與擬合、Origin、Excel</li>
+    <li><b>工具</b>：MATLAB、SolidWorks、Arduino</li>
+    <li><b>語言</b>：中文（母語）、英文（流利）</li>
+    <li><b>核心修課（均 A+）</b>：固態電子學、半導體工程、半導體元件物理、奈米電子導論</li>
+  </ul>
+
+  <h2>獎項與經歷</h2>
+  <ul>
+    <li>台大書卷獎 ×2（110-2、111-1）｜生機系專題競賽 最佳海報設計獎</li>
+    <li>系學會學術部部長（2023.09 – 2024.06）：學術文件彙整與發布、師生溝通窗口</li>
+    <li>四年高中物理教學經驗：自編學測／分科講義與原創素養題</li>
+  </ul>
+</div>
+
+<div class="print-hint">
+  修改內容後，按此列印並「另存為 PDF」即可產出最新履歷
+  <button onclick="window.print()">列印 / 存成 PDF</button>
+</div>
+
+</body>
+</html>
